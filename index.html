@@ -81,6 +81,11 @@
             background: #dc2626;
         }
 
+        .btn-sm {
+            padding: 6px 10px;
+            font-size: 12px;
+        }
+
         /* App */
         #app {
             display: none;
@@ -122,7 +127,7 @@
         }
 
         .main {
-            max-width: 760px;
+            max-width: 780px;
             margin: 18px auto;
             padding: 0 14px;
         }
@@ -185,7 +190,42 @@
             flex-wrap: wrap;
         }
 
-        /* Quiz */
+        /* Quiz Creator & Student */
+        .creator-box {
+            background: #eff6ff;
+            border: 1px solid #93c5fd;
+            padding: 14px;
+            border-radius: 8px;
+            margin-bottom: 18px;
+        }
+
+        .creator-box h4 {
+            margin-bottom: 10px;
+            color: #1e3a8a;
+        }
+
+        .field-inp {
+            width: 100%;
+            padding: 9px 10px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 14px;
+            margin-bottom: 8px;
+            background: #ffffff;
+        }
+
+        .opt-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .opt-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
         .q-item {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
@@ -194,9 +234,16 @@
             margin-bottom: 10px;
         }
 
-        .q-item p {
-            font-weight: bold;
+        .q-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 8px;
             margin-bottom: 6px;
+        }
+
+        .q-head p {
+            font-weight: bold;
         }
 
         .q-item label {
@@ -305,11 +352,38 @@
                 </div>
             </div>
 
-            <!-- Quiz -->
+            <!-- Quiz (Creator Input + Student Attempt) -->
             <div class="panel" id="panel-quiz">
                 <h3>Quiz</h3>
+
+                <!-- Creator Input Form -->
+                <div class="creator-box">
+                    <h4>Creator: புதிய கேள்வி சேர்க்கவும்</h4>
+                    <input type="text" id="newQText" class="field-inp" placeholder="கேள்வியை இங்கே எழுதுங்கள்...">
+                    <div class="opt-grid">
+                        <input type="text" id="opt0" class="field-inp" placeholder="விருப்பம் 1 (A)">
+                        <input type="text" id="opt1" class="field-inp" placeholder="விருப்பம் 2 (B)">
+                        <input type="text" id="opt2" class="field-inp" placeholder="விருப்பம் 3 (C)">
+                        <input type="text" id="opt3" class="field-inp" placeholder="விருப்பம் 4 (D)">
+                    </div>
+                    <div style="margin-bottom:10px;">
+                        <label>
+                            <strong>சரியான விடை:</strong>
+                            <select id="correctOpt" class="field-inp" style="width:auto; display:inline-block; margin-left:6px; margin-bottom:0;">
+                                <option value="0">விருப்பம் 1 (A)</option>
+                                <option value="1">விருப்பம் 2 (B)</option>
+                                <option value="2">விருப்பம் 3 (C)</option>
+                                <option value="3">விருப்பம் 4 (D)</option>
+                            </select>
+                        </label>
+                    </div>
+                    <button class="btn" onclick="addQuestion()">Add Question</button>
+                </div>
+
+                <!-- Student Quiz Area -->
+                <h4 style="margin-bottom:10px; color:#0f172a;">Student Quiz</h4>
                 <div id="quizArea"></div>
-                <button class="btn" onclick="submitQuiz()">Submit</button>
+                <button class="btn" onclick="submitQuiz()">Submit Answers</button>
                 <div id="scoreText" style="margin-top:10px; font-weight:bold;"></div>
             </div>
 
@@ -329,22 +403,11 @@
         const KEY_MAIL = 'my_study_mail';
         const KEY_PAPER = 'my_study_paper';
         const KEY_CHAT = 'my_study_chat';
+        const KEY_QUIZ = 'my_study_creator_quiz';
 
         let timerObj = null;
         let secLeft = 30 * 60;
-
-        const quizData = [
-            {
-                q: "1. திரவத்தின் அடர்த்தியை விடப் பொருளின் அடர்த்தி குறைவாக இருந்தால் அது என்ன செய்யும்?",
-                opts: ["மிதக்கும்", "மூழ்கும்", "ஆவியாகும்"],
-                ans: 0
-            },
-            {
-                q: "2. வெப்பநிலை உயரும்போது பொதுவாகக் கம்பியின் நீளம் எவ்வாறு மாறும்?",
-                opts: ["குறையும்", "அதிகரிக்கும்", "மாறாது"],
-                ans: 1
-            }
-        ];
+        let quizData = [];
 
         function doLogin() {
             const mail = document.getElementById('mailInput').value.trim();
@@ -374,6 +437,13 @@
             document.getElementById('paperSaved').innerText = p;
 
             document.getElementById('chatList').innerHTML = localStorage.getItem(KEY_CHAT) || '';
+
+            try {
+                const savedQ = localStorage.getItem(KEY_QUIZ);
+                quizData = savedQ ? JSON.parse(savedQ) : [];
+            } catch (e) {
+                quizData = [];
+            }
             loadQuiz();
         }
 
@@ -425,11 +495,58 @@
             timerObj = null;
         }
 
+        function addQuestion() {
+            const qText = document.getElementById('newQText').value.trim();
+            const rawOpts = [
+                document.getElementById('opt0').value.trim(),
+                document.getElementById('opt1').value.trim(),
+                document.getElementById('opt2').value.trim(),
+                document.getElementById('opt3').value.trim()
+            ].filter(o => o !== '');
+
+            const ans = parseInt(document.getElementById('correctOpt').value, 10);
+
+            if (!qText || rawOpts.length < 2) {
+                alert('கேள்வியும் குறைந்தது 2 விருப்பங்களையும் உள்ளிடவும்.');
+                return;
+            }
+            if (ans >= rawOpts.length) {
+                alert('நீங்கள் உள்ளிடாத விருப்பத்தை சரியான விடையாகத் தேர்ந்தெடுத்துள்ளீர்கள்.');
+                return;
+            }
+
+            quizData.push({ q: qText, opts: rawOpts, ans: ans });
+            localStorage.setItem(KEY_QUIZ, JSON.stringify(quizData));
+
+            document.getElementById('newQText').value = '';
+            document.getElementById('opt0').value = '';
+            document.getElementById('opt1').value = '';
+            document.getElementById('opt2').value = '';
+            document.getElementById('opt3').value = '';
+            document.getElementById('scoreText').innerText = '';
+            loadQuiz();
+        }
+
+        function deleteQuestion(index) {
+            quizData.splice(index, 1);
+            localStorage.setItem(KEY_QUIZ, JSON.stringify(quizData));
+            document.getElementById('scoreText').innerText = '';
+            loadQuiz();
+        }
+
         function loadQuiz() {
             const area = document.getElementById('quizArea');
+            if (!quizData.length) {
+                area.innerHTML = '<p style="color:#64748b; margin-bottom:12px;">இன்னும் கேள்விகள் சேர்க்கப்படவில்லை. மேலே கேள்வியை உள்ளிடவும்.</p>';
+                return;
+            }
+
             area.innerHTML = quizData.map((item, i) => `
                 <div class="q-item">
-                    <p>${item.q}</p>
+                    <div class="q-head">
+                        <p>${i + 1}. ${item.q}</p>
+                        <button type="button" class="btn btn-reset btn-sm" onclick="deleteQuestion(${i})">Delete</button>
+                    </div>
                     ${item.opts.map((o, j) => `
                         <label><input type="radio" name="item${i}" value="${j}"> ${o}</label>
                     `).join('')}
@@ -438,6 +555,7 @@
         }
 
         function submitQuiz() {
+            if (!quizData.length) return;
             let score = 0;
             quizData.forEach((item, i) => {
                 const sel = document.querySelector(`input[name="item${i}"]:checked`);
