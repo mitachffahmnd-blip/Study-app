@@ -3,13 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>mohmaed Afrith — Study Studio</title>
+    <title>Study App — mohmaed Afrith</title>
     <style>
-        @font-face {
-            font-family: 'BaminiCustom';
-            src: local('Bamini'), local('Baamini'), local('BAMINI');
-        }
-
         * {
             box-sizing: border-box;
             margin: 0;
@@ -17,909 +12,480 @@
         }
 
         body {
-            background: #cbd5e1;
-            color: #0f172a;
             font-family: "Segoe UI", Arial, sans-serif;
+            background: #f1f5f9;
+            color: #0f172a;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
         }
 
         /* Email Login Gate */
-        .auth-screen {
+        .login-box {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
-            background: linear-gradient(135deg, #0f172a, #1e3a8a);
+            background: #0f172a;
         }
 
-        .auth-card {
+        .login-card {
             width: 100%;
-            max-width: 420px;
+            max-width: 380px;
             background: #ffffff;
-            border-radius: 12px;
-            padding: 28px 24px;
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+            padding: 24px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
         }
 
-        .auth-card h1 {
-            font-size: 22px;
+        .login-card h2 {
+            margin-bottom: 8px;
             color: #1e3a8a;
-            margin-bottom: 6px;
         }
 
-        .auth-card p {
-            font-size: 13px;
-            color: #475569;
-            margin-bottom: 18px;
-            line-height: 1.5;
-        }
-
-        .auth-label {
-            display: block;
-            font-size: 13px;
-            font-weight: 700;
-            margin-bottom: 6px;
-            color: #1e293b;
-        }
-
-        .auth-input {
-            width: 100%;
-            padding: 11px 12px;
-            border: 1px solid #94a3b8;
-            border-radius: 8px;
+        .login-card p {
             font-size: 14px;
-            margin-bottom: 14px;
-            outline: none;
+            color: #475569;
+            margin-bottom: 16px;
         }
 
-        .auth-input:focus {
-            border-color: #2563eb;
-        }
-
-        .auth-btn {
+        .login-card input {
             width: 100%;
-            padding: 11px;
+            padding: 10px 12px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 15px;
+            margin-bottom: 10px;
+        }
+
+        .error-msg {
+            color: #dc2626;
+            font-size: 13px;
+            margin-bottom: 10px;
+            min-height: 18px;
+        }
+
+        .btn {
             background: #1e3a8a;
             color: #ffffff;
             border: none;
-            border-radius: 8px;
+            padding: 10px 16px;
+            border-radius: 6px;
             font-size: 14px;
-            font-weight: 700;
+            font-weight: 600;
             cursor: pointer;
         }
 
-        .auth-btn:hover {
+        .btn:hover {
             background: #1d4ed8;
         }
 
-        .auth-error {
-            color: #dc2626;
-            font-size: 12px;
-            margin-bottom: 10px;
-            min-height: 16px;
+        .btn-gray {
+            background: #64748b;
+        }
+
+        .btn-red {
+            background: #dc2626;
         }
 
         /* Main App */
-        #appShell {
+        #mainApp {
             display: none;
-            flex-direction: column;
-            min-height: 100vh;
         }
 
-        .top-bar {
+        .header {
             background: #1e3a8a;
             color: #ffffff;
-            padding: 10px 14px;
+            padding: 12px 16px;
             display: flex;
-            align-items: center;
             justify-content: space-between;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .brand-group {
-            display: flex;
             align-items: center;
-            gap: 8px;
             flex-wrap: wrap;
+            gap: 10px;
         }
 
-        .brand-title {
-            font-size: 15px;
-            font-weight: 700;
-        }
-
-        .nav-input {
-            background: rgba(255, 255, 255, 0.16);
-            border: 1px solid rgba(255, 255, 255, 0.35);
-            color: #ffffff;
-            padding: 5px 9px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 600;
-            outline: none;
-            min-width: 130px;
-        }
-
-        .user-badge {
-            font-size: 12px;
-            background: rgba(15, 23, 42, 0.35);
-            padding: 5px 10px;
-            border-radius: 999px;
-        }
-
-        .top-actions {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
-
-        .top-btn {
+        .nav {
             background: #ffffff;
-            color: #1e3a8a;
-            border: none;
-            padding: 6px 10px;
-            border-radius: 6px;
-            font-size: 12px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .top-btn.pdf-btn {
-            background: #059669;
-            color: #ffffff;
-        }
-
-        .top-btn.logout-btn {
-            background: #dc2626;
-            color: #ffffff;
-        }
-
-        /* Mode Tabs */
-        .mode-tabs {
-            background: #0f172a;
-            padding: 8px 14px;
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
-
-        .tab-btn {
-            background: #1e293b;
-            color: #e2e8f0;
-            border: 1px solid #334155;
-            padding: 7px 14px;
-            border-radius: 7px;
-            font-size: 13px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-
-        .tab-btn.active {
-            background: #2563eb;
-            color: #ffffff;
-            border-color: #2563eb;
-        }
-
-        /* Ribbon for Paper / Word */
-        .ribbon {
-            background: #f1f5f9;
             border-bottom: 1px solid #cbd5e1;
-            padding: 8px 14px;
+            padding: 10px 16px;
             display: flex;
+            gap: 8px;
             flex-wrap: wrap;
-            gap: 6px;
-            align-items: center;
         }
 
-        .ribbon-group {
-            display: flex;
-            align-items: center;
-            gap: 4px;
-            padding-right: 8px;
-            border-right: 1px solid #cbd5e1;
-        }
-
-        .ribbon-group:last-child {
-            border-right: none;
-        }
-
-        .r-btn {
-            background: #ffffff;
-            color: #1e293b;
-            border: 1px solid #cbd5e1;
-            padding: 5px 8px;
-            border-radius: 5px;
-            font-size: 12px;
+        .nav-btn {
+            background: #e2e8f0;
+            color: #0f172a;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            height: 30px;
         }
 
-        .r-btn.primary {
-            background: #2563eb;
+        .nav-btn.active {
+            background: #1e3a8a;
             color: #ffffff;
-            border-color: #2563eb;
         }
 
-        .r-select {
-            background: #ffffff;
-            color: #1e293b;
-            border: 1px solid #cbd5e1;
-            padding: 5px 7px;
-            border-radius: 5px;
-            font-size: 12px;
-            height: 30px;
+        .container {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 14px;
         }
 
-        .drawer-panel {
-            background: #e2e8f0;
-            padding: 12px 14px;
-            border-bottom: 1px solid #94a3b8;
+        .section {
             display: none;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .drawer-panel.show {
-            display: flex;
-        }
-
-        .drawer-row {
-            display: flex;
-            gap: 8px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
-
-        .drawer-panel textarea {
-            width: 100%;
-            min-height: 110px;
-            padding: 10px;
-            border: 1px solid #64748b;
-            border-radius: 6px;
-            font-family: Consolas, monospace;
-            font-size: 12px;
-            background: #0f172a;
-            color: #e2e8f0;
-        }
-
-        /* Workspace */
-        .workspace {
-            flex: 1;
-            padding: 20px 12px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 16px;
-        }
-
-        .page-container {
-            width: 100%;
-            max-width: 816px;
-            min-height: 920px;
             background: #ffffff;
-            color: #0f172a;
-            padding: 32px 40px;
-            box-shadow: 0 6px 24px rgba(15, 23, 42, 0.16);
-            border-radius: 4px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            border: 2px solid transparent;
-        }
-
-        .page-container.border-none { border: 2px solid transparent; outline: none; }
-        .page-container.border-solid { border: 3px solid #1e3a8a; outline: none; }
-        .page-container.border-double { border: 5px double #1e3a8a; outline: none; }
-        .page-container.border-dashed { border: 3px dashed #2563eb; outline: none; }
-        .page-container.border-dotted { border: 3px dotted #0f172a; outline: none; }
-        .page-container.border-groove { border: 6px groove #475569; outline: none; }
-        .page-container.border-frame {
-            border: 4px solid #1e3a8a;
-            outline: 3px double #0284c7;
-            outline-offset: -10px;
-        }
-
-        .doc-running-header {
-            font-size: 12px;
-            color: #475569;
-            border-bottom: 1px solid #e2e8f0;
-            padding-bottom: 6px;
-            margin-bottom: 14px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .page {
-            flex: 1;
-            min-height: 760px;
-            font-size: 16px;
-            line-height: 1.7;
-            outline: none;
-        }
-
-        .bamini-text {
-            font-family: 'BaminiCustom', 'Bamini', 'Baamini', sans-serif !important;
-        }
-
-        .doc-footer {
-            margin-top: 16px;
-            padding-top: 8px;
-            border-top: 1px solid #e2e8f0;
-            font-size: 12px;
-            color: #475569;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        /* Timer, Quiz & Chat Cards */
-        .tool-card {
-            width: 100%;
-            max-width: 816px;
-            background: #ffffff;
-            border-radius: 10px;
             padding: 20px;
-            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
-            display: none;
+            border-radius: 10px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
         }
 
-        .tool-card.active {
+        .section.active {
             display: block;
         }
 
-        .timer-display {
-            font-size: 42px;
-            font-weight: 800;
-            text-align: center;
+        .section h3 {
+            margin-bottom: 12px;
             color: #1e3a8a;
-            margin: 14px 0;
+        }
+
+        /* Paper Input */
+        textarea.paper-area {
+            width: 100%;
+            min-height: 220px;
+            padding: 12px;
+            border: 1px solid #94a3b8;
+            border-radius: 6px;
+            font-size: 15px;
+            line-height: 1.6;
+            margin-bottom: 12px;
+        }
+
+        .paper-preview {
+            margin-top: 14px;
+            padding: 14px;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        /* Exam Timer */
+        .timer-box {
+            text-align: center;
+            padding: 16px 0;
+        }
+
+        .timer-time {
+            font-size: 46px;
+            font-weight: 800;
+            color: #1e3a8a;
+            margin: 16px 0;
             font-variant-numeric: tabular-nums;
         }
 
-        .timer-controls {
+        .timer-actions {
             display: flex;
-            gap: 8px;
+            gap: 10px;
             justify-content: center;
             flex-wrap: wrap;
         }
 
-        .quiz-q {
+        /* Quiz */
+        .q-box {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
-            border-radius: 8px;
             padding: 14px;
+            border-radius: 8px;
             margin-bottom: 12px;
         }
 
-        .quiz-q p {
+        .q-box p {
             font-weight: 700;
             margin-bottom: 8px;
         }
 
-        .quiz-opt {
+        .q-box label {
             display: block;
-            margin: 5px 0;
-            font-size: 14px;
+            margin: 6px 0;
             cursor: pointer;
         }
 
-        .chat-box {
+        /* Chat */
+        .chat-messages {
             height: 280px;
             overflow-y: auto;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
             padding: 12px;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
-        .chat-msg {
-            padding: 8px 12px;
+        .msg {
+            padding: 9px 12px;
             border-radius: 8px;
-            max-width: 82%;
+            max-width: 80%;
             font-size: 14px;
-            line-height: 1.45;
         }
 
-        .chat-msg.user {
+        .msg.me {
             align-self: flex-end;
-            background: #2563eb;
+            background: #1e3a8a;
             color: #ffffff;
         }
 
-        .chat-msg.bot {
+        .msg.reply {
             align-self: flex-start;
             background: #e2e8f0;
             color: #0f172a;
         }
 
-        .chat-input-row {
+        .chat-form {
             display: flex;
             gap: 8px;
         }
 
-        .chat-input-row input {
+        .chat-form input {
             flex: 1;
-            padding: 9px 12px;
+            padding: 10px 12px;
             border: 1px solid #94a3b8;
             border-radius: 6px;
             font-size: 14px;
         }
-
-        .status-bar {
-            background: #1e293b;
-            color: #e2e8f0;
-            padding: 6px 14px;
-            font-size: 12px;
-            display: flex;
-            justify-content: space-between;
-            flex-wrap: wrap;
-            gap: 8px;
-        }
-
-        @media print {
-            body { background: #ffffff; }
-            .auth-screen, .top-bar, .mode-tabs, .ribbon, .drawer-panel, .tool-card, .status-bar {
-                display: none !important;
-            }
-            #appShell, .workspace { display: block !important; padding: 0; }
-            .page-container { box-shadow: none; max-width: 100%; padding: 16px; }
-        }
     </style>
-    <style id="importedHtmlStyles"></style>
 </head>
 <body>
 
-    <!-- 1. Email Login Screen -->
-    <div class="auth-screen" id="authScreen">
-        <div class="auth-card">
-            <h1>Study App Login</h1>
-            <p>தளத்திற்குள் நுழைய உங்கள் Email ID-ஐ உள்ளிடவும்.</p>
-            <label class="auth-label" for="loginEmail">Email ID</label>
-            <input type="email" id="loginEmail" class="auth-input" placeholder="example@gmail.com">
-            <div class="auth-error" id="authError"></div>
-            <button class="auth-btn" onclick="handleEmailLogin()">Continue to Study App</button>
+    <!-- 1. Email Login -->
+    <div class="login-box" id="loginScreen">
+        <div class="login-card">
+            <h2>Email Login</h2>
+            <p>Study App-க்குள் நுழைய உங்கள் Email ID-ஐ உள்ளிடவும்.</p>
+            <input type="email" id="emailInput" placeholder="Enter your Email ID">
+            <div class="error-msg" id="emailError"></div>
+            <button class="btn" style="width:100%;" onclick="loginWithEmail()">Enter</button>
         </div>
     </div>
 
-    <!-- 2. Main Study App -->
-    <div id="appShell">
-        <div class="top-bar">
-            <div class="brand-group">
-                <span class="brand-title">📘 Study Studio</span>
-                <input type="text" id="navName" class="nav-input" value="mohmaed Afrith" oninput="syncHeaderFooter()">
-                <input type="text" id="docName" class="nav-input" value="Study_Paper" oninput="syncHeaderFooter()">
-                <span class="user-badge" id="userEmailBadge"></span>
+    <!-- 2. Main App -->
+    <div id="mainApp">
+        <div class="header">
+            <div>
+                <strong>Study App</strong> — <span id="activeEmail"></span>
             </div>
-            <div class="top-actions">
-                <button class="top-btn pdf-btn" onclick="window.print()">📄 Print / PDF</button>
-                <button class="top-btn" onclick="downloadWordDoc()">💾 Save .DOC</button>
-                <button class="top-btn logout-btn" onclick="handleLogout()">Logout</button>
-            </div>
+            <button class="btn btn-red" onclick="logoutEmail()">Logout</button>
         </div>
 
-        <div class="mode-tabs">
-            <button class="tab-btn active" id="tabPaper" onclick="switchMode('paper')">📝 Paper / Word</button>
-            <button class="tab-btn" id="tabTimer" onclick="switchMode('timer')">⏱️ Exam Timer</button>
-            <button class="tab-btn" id="tabQuiz" onclick="switchMode('quiz')">❓ Quiz</button>
-            <button class="tab-btn" id="tabChat" onclick="switchMode('chat')">💬 Chat</button>
+        <div class="nav">
+            <button class="nav-btn active" id="btnPaper" onclick="openSection('paper')">Paper Input</button>
+            <button class="nav-btn" id="btnTimer" onclick="openSection('timer')">Exam Timer</button>
+            <button class="nav-btn" id="btnQuiz" onclick="openSection('quiz')">Quiz</button>
+            <button class="nav-btn" id="btnChat" onclick="openSection('chat')">Chat</button>
         </div>
 
-        <!-- Paper / Word Section -->
-        <div id="paperSection">
-            <div class="ribbon">
-                <div class="ribbon-group">
-                    <button class="r-btn primary" onclick="toggleHtmlDrawer()">🧩 Paper / HTML Input</button>
-                    <button class="r-btn" onclick="exec('bold')"><b>B</b></button>
-                    <button class="r-btn" onclick="exec('italic')"><i>I</i></button>
-                    <button class="r-btn" onclick="exec('underline')"><u>U</u></button>
-                </div>
-
-                <div class="ribbon-group">
-                    <select class="r-select" id="fontFamilySelect" onchange="applyFontFamily(this.value)">
-                        <option value="'Segoe UI', Arial, sans-serif">Unicode</option>
-                        <option value="'BaminiCustom', 'Bamini', 'Baamini', sans-serif">Bamini</option>
-                        <option value="'Times New Roman', serif">Times New Roman</option>
-                    </select>
-                    <button class="r-btn" id="baminiBtn" onclick="toggleBamini()">🔤 Bamini: OFF</button>
-                </div>
-
-                <div class="ribbon-group">
-                    <select class="r-select" id="borderSelect" onchange="changeBorder(this.value)">
-                        <option value="border-none">Border: None</option>
-                        <option value="border-solid">Border: Solid</option>
-                        <option value="border-double" selected>Border: Double</option>
-                        <option value="border-dashed">Border: Dashed</option>
-                        <option value="border-dotted">Border: Dotted</option>
-                        <option value="border-groove">Border: Groove</option>
-                        <option value="border-frame">Border: Frame</option>
-                    </select>
-
-                    <select class="r-select" id="pageFmt" onchange="updatePageNum()">
-                        <option value="page1">Page 1</option>
-                        <option value="numOnly">1</option>
-                        <option value="dash">- 1 -</option>
-                        <option value="none">No Page #</option>
-                    </select>
-                    <input type="number" id="startPage" class="r-select" style="width:52px;" value="1" min="1" onchange="updatePageNum()">
-                </div>
+        <div class="container">
+            <!-- Paper Input -->
+            <div class="section active" id="secPaper">
+                <h3>Paper Input</h3>
+                <textarea class="paper-area" id="paperText" placeholder="இங்கே உங்கள் Paper / கேள்விகள் / குறிப்புகளை உள்ளிடவும்..."></textarea>
+                <button class="btn" onclick="savePaper()">Save Paper</button>
+                <div class="paper-preview" id="paperPreview"></div>
             </div>
 
-            <div class="drawer-panel show" id="htmlDrawer">
-                <div class="drawer-row">
-                    <strong>Paper / HTML Code Input:</strong>
-                    <button class="r-btn primary" onclick="renderPaperInput()">✅ Load into Page</button>
-                    <button class="r-btn" onclick="appendPaperInput()">➕ Append</button>
-                    <button class="r-btn" onclick="document.getElementById('paperInput').value=''">🧹 Clear Input</button>
-                </div>
-                <textarea id="paperInput" oninput="autoPreviewPaper()" placeholder="இங்கே உங்கள் Paper / HTML Code-ஐ Paste செய்யுங்கள்... உடனே கீழே உள்ள Word பக்கத்தில் தோன்றும்!"></textarea>
-            </div>
-
-            <div class="workspace">
-                <div class="page-container border-double" id="pageContainer">
-                    <div>
-                        <div class="doc-running-header">
-                            <span id="hdrName">mohmaed Afrith</span>
-                            <span id="hdrDoc">Study_Paper</span>
-                        </div>
-                        <div id="editor" class="page" contenteditable="true" spellcheck="false" oninput="saveState()"></div>
-                    </div>
-                    <div class="doc-footer">
-                        <span id="ftrName">Name: mohmaed Afrith</span>
-                        <span id="pageNumDisplay">Page 1</span>
+            <!-- Exam Timer -->
+            <div class="section" id="secTimer">
+                <h3>Exam Timer</h3>
+                <div class="timer-box">
+                    <label>
+                        Minutes:
+                        <input type="number" id="minutesInput" value="30" min="1" max="300" style="width:80px; padding:6px; border:1px solid #94a3b8; border-radius:6px;" onchange="resetTimer()">
+                    </label>
+                    <div class="timer-time" id="timerDisplay">30:00</div>
+                    <div class="timer-actions">
+                        <button class="btn" onclick="startTimer()">Start</button>
+                        <button class="btn btn-gray" onclick="pauseTimer()">Pause</button>
+                        <button class="btn btn-red" onclick="resetTimer()">Reset</button>
                     </div>
                 </div>
             </div>
-        </div>
 
-        <!-- Exam Timer Section -->
-        <div class="workspace" id="timerWorkspace" style="display:none;">
-            <div class="tool-card active" id="timerCard">
-                <h2>⏱️ Exam Timer</h2>
-                <div class="drawer-row" style="margin-top:10px;">
-                    <label>Minutes: <input type="number" id="timerMinutes" class="r-select" value="30" min="1" max="300" onchange="resetTimer()"></label>
-                </div>
-                <div class="timer-display" id="timerDisplay">30:00</div>
-                <div class="timer-controls">
-                    <button class="r-btn primary" onclick="startTimer()">▶ Start</button>
-                    <button class="r-btn" onclick="pauseTimer()">⏸ Pause</button>
-                    <button class="r-btn" onclick="resetTimer()">↺ Reset</button>
+            <!-- Quiz -->
+            <div class="section" id="secQuiz">
+                <h3>Quiz</h3>
+                <div id="quizList"></div>
+                <button class="btn" onclick="checkQuiz()">Check Score</button>
+                <div id="quizScore" style="margin-top:12px; font-weight:700;"></div>
+            </div>
+
+            <!-- Chat -->
+            <div class="section" id="secChat">
+                <h3>Chat</h3>
+                <div class="chat-messages" id="chatBox"></div>
+                <div class="chat-form">
+                    <input type="text" id="chatInput" placeholder="செய்தியை எழுதவும்..." onkeydown="if(event.key==='Enter') sendMessage()">
+                    <button class="btn" onclick="sendMessage()">Send</button>
                 </div>
             </div>
-        </div>
-
-        <!-- Quiz Section -->
-        <div class="workspace" id="quizWorkspace" style="display:none;">
-            <div class="tool-card active" id="quizCard">
-                <h2>❓ Practice Quiz</h2>
-                <div id="quizContainer" style="margin-top:12px;"></div>
-                <button class="r-btn primary" onclick="gradeQuiz()">Submit Quiz</button>
-                <div id="quizResult" style="margin-top:12px; font-weight:700;"></div>
-            </div>
-        </div>
-
-        <!-- Chat Section -->
-        <div class="workspace" id="chatWorkspace" style="display:none;">
-            <div class="tool-card active" id="chatCard">
-                <h2>💬 Study Chat</h2>
-                <div class="chat-box" id="chatBox">
-                    <div class="chat-msg bot">வணக்கம்! உங்கள் வினாத்தாள், தேர்வு நேரம் அல்லது Quiz குறித்து இங்கே குறிப்புகள் / கேள்விகளைப் பகிரலாம்.</div>
-                </div>
-                <div class="chat-input-row">
-                    <input type="text" id="chatInput" placeholder="உங்கள் செய்தியைத் தட்டச்சு செய்யவும்..." onkeydown="if(event.key==='Enter') sendChat()">
-                    <button class="r-btn primary" onclick="sendChat()">Send</button>
-                </div>
-            </div>
-        </div>
-
-        <div class="status-bar">
-            <span id="statusUser">Logged in</span>
-            <span id="statusSave">Saved</span>
         </div>
     </div>
 
     <script>
-        const EMAIL_KEY = 'afrith_study_email';
-        const DATA_KEY = 'afrith_study_data_v1';
+        const STORAGE_EMAIL = 'study_app_email_only';
+        const STORAGE_PAPER = 'study_app_paper_only';
+        const STORAGE_CHAT = 'study_app_chat_only';
 
-        let baminiOn = false;
-        let timerInterval = null;
-        let remainingSeconds = 30 * 60;
+        let timerId = null;
+        let totalSec = 30 * 60;
 
-        const sampleQuiz = [
+        const questions = [
             {
-                q: "1. வெப்ப விரிவு (Thermal Expansion) அதிகமாகக் காணப்படும் பொருள் எது?",
-                opts: ["திடப்பொருள் (Solid)", "திரவம் (Liquid)", "வாயு (Gas)"],
-                ans: 2
+                q: "1. வெப்பம் அதிகரிக்கும்போது பெரும்பாலான பொருள்களுக்கு என்ன நடக்கும்?",
+                options: ["விரிவடையும்", "சுருங்கும்", "மாற்றம் இருக்காது"],
+                correct: 0
             },
             {
-                q: "2. மிதவைத் தத்துவத்தின்படி (Buoyancy), ஒரு பொருள் மிதக்க என்ன நிபந்தனை?",
-                opts: ["பொருளின் அடர்த்தி < திரவத்தின் அடர்த்தி", "பொருளின் அடர்த்தி > திரவத்தின் அடர்த்தி", "பொருளுக்கு எடையே இல்லை"],
-                ans: 0
+                q: "2. ஒரு பொருள் நீரில் மிதக்க அதன் அடர்த்தி எவ்வாறு இருக்க வேண்டும்?",
+                options: ["நீரின் அடர்த்தியை விடக் குறைவாக", "நீரின் அடர்த்தியை விட அதிகமாக", "பூஜ்ஜியமாக"],
+                correct: 0
             }
         ];
 
-        function handleEmailLogin() {
-            const emailVal = document.getElementById('loginEmail').value.trim();
-            const errEl = document.getElementById('authError');
-            if (!emailVal || !emailVal.includes('@') || !emailVal.includes('.')) {
-                errEl.innerText = 'சரியான Email ID-ஐ உள்ளிடவும்.';
+        function loginWithEmail() {
+            const email = document.getElementById('emailInput').value.trim();
+            const err = document.getElementById('emailError');
+            if (!email || !email.includes('@') || !email.includes('.')) {
+                err.innerText = 'சரியான Email ID-ஐக் கொடுக்கவும்.';
                 return;
             }
-            errEl.innerText = '';
-            localStorage.setItem(EMAIL_KEY, emailVal);
-            showApp(emailVal);
+            err.innerText = '';
+            localStorage.setItem(STORAGE_EMAIL, email);
+            showMainApp(email);
         }
 
-        function handleLogout() {
-            localStorage.removeItem(EMAIL_KEY);
-            document.getElementById('appShell').style.display = 'none';
-            document.getElementById('authScreen').style.display = 'flex';
+        function logoutEmail() {
+            localStorage.removeItem(STORAGE_EMAIL);
+            document.getElementById('mainApp').style.display = 'none';
+            document.getElementById('loginScreen').style.display = 'flex';
         }
 
-        function showApp(email) {
-            document.getElementById('authScreen').style.display = 'none';
-            document.getElementById('appShell').style.display = 'flex';
-            document.getElementById('userEmailBadge').innerText = email;
-            document.getElementById('statusUser').innerText = `User: ${email}`;
-            loadState();
-            renderQuiz();
+        function showMainApp(email) {
+            document.getElementById('loginScreen').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'block';
+            document.getElementById('activeEmail').innerText = email;
+
+            const savedPaper = localStorage.getItem(STORAGE_PAPER) || '';
+            document.getElementById('paperText').value = savedPaper;
+            document.getElementById('paperPreview').innerText = savedPaper;
+
+            const savedChat = localStorage.getItem(STORAGE_CHAT) || '';
+            document.getElementById('chatBox').innerHTML = savedChat;
+
+            buildQuiz();
         }
 
-        function switchMode(mode) {
-            ['paper', 'timer', 'quiz', 'chat'].forEach(m => {
-                document.getElementById('tab' + m.charAt(0).toUpperCase() + m.slice(1)).classList.remove('active');
+        function openSection(name) {
+            ['paper', 'timer', 'quiz', 'chat'].forEach(sec => {
+                document.getElementById('btn' + sec.charAt(0).toUpperCase() + sec.slice(1)).classList.remove('active');
+                document.getElementById('sec' + sec.charAt(0).toUpperCase() + sec.slice(1)).classList.remove('active');
             });
-            document.getElementById('tab' + mode.charAt(0).toUpperCase() + mode.slice(1)).classList.add('active');
-
-            document.getElementById('paperSection').style.display = mode === 'paper' ? 'block' : 'none';
-            document.getElementById('timerWorkspace').style.display = mode === 'timer' ? 'flex' : 'none';
-            document.getElementById('quizWorkspace').style.display = mode === 'quiz' ? 'flex' : 'none';
-            document.getElementById('chatWorkspace').style.display = mode === 'chat' ? 'flex' : 'none';
+            document.getElementById('btn' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+            document.getElementById('sec' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
         }
 
-        function exec(cmd, val = null) {
-            document.execCommand(cmd, false, val);
-            document.getElementById('editor').focus();
-            saveState();
+        function savePaper() {
+            const text = document.getElementById('paperText').value;
+            localStorage.setItem(STORAGE_PAPER, text);
+            document.getElementById('paperPreview').innerText = text;
         }
 
-        function toggleHtmlDrawer() {
-            document.getElementById('htmlDrawer').classList.toggle('show');
-        }
-
-        function parsePaperHtml(raw) {
-            const parser = new DOMParser();
-            const doc = parser.parseFromString(raw, 'text/html');
-            let css = '';
-            doc.querySelectorAll('style').forEach(st => {
-                let txt = (st.textContent || '').replace(/(^|\})\s*(html|body|\*)\s*\{[^}]*\}/gi, '$1');
-                txt = txt.replace(/([^\r\n,{}]+)(,(?=[^}]*{)|\s*{)/g, (m, sel, end) => {
-                    const t = sel.trim();
-                    if (!t || t.startsWith('@')) return m;
-                    return `#editor ${t}${end}`;
-                });
-                css += txt + '\n';
-            });
-            return { css, html: doc.body ? doc.body.innerHTML : raw };
-        }
-
-        function renderPaperInput() {
-            const raw = document.getElementById('paperInput').value;
-            if (!raw.trim()) return;
-            const parsed = parsePaperHtml(raw);
-            document.getElementById('importedHtmlStyles').textContent = parsed.css;
-            document.getElementById('editor').innerHTML = parsed.html;
-            saveState();
-        }
-
-        function appendPaperInput() {
-            const raw = document.getElementById('paperInput').value;
-            if (!raw.trim()) return;
-            const parsed = parsePaperHtml(raw);
-            document.getElementById('importedHtmlStyles').textContent += '\n' + parsed.css;
-            document.getElementById('editor').innerHTML += '<div><br></div>' + parsed.html;
-            saveState();
-        }
-
-        function autoPreviewPaper() {
-            const raw = document.getElementById('paperInput').value;
-            if (raw.includes('<') && raw.includes('>')) {
-                renderPaperInput();
-            }
-        }
-
-        function applyFontFamily(val) {
-            exec('fontName', val);
-        }
-
-        function toggleBamini() {
-            baminiOn = !baminiOn;
-            const btn = document.getElementById('baminiBtn');
-            const editor = document.getElementById('editor');
-            if (baminiOn) {
-                btn.innerText = '🔤 Bamini: ON';
-                editor.classList.add('bamini-text');
-                exec('fontName', "'BaminiCustom', 'Bamini', 'Baamini', sans-serif");
-            } else {
-                btn.innerText = '🔤 Bamini: OFF';
-                editor.classList.remove('bamini-text');
-                exec('fontName', "'Segoe UI', Arial, sans-serif");
-            }
-            saveState();
-        }
-
-        function changeBorder(cls) {
-            const pc = document.getElementById('pageContainer');
-            ['border-none','border-solid','border-double','border-dashed','border-dotted','border-groove','border-frame']
-                .forEach(c => pc.classList.remove(c));
-            pc.classList.add(cls);
-            saveState();
-        }
-
-        function syncHeaderFooter() {
-            const name = document.getElementById('navName').value.trim() || 'mohmaed Afrith';
-            const doc = document.getElementById('docName').value.trim() || 'Study_Paper';
-            document.getElementById('hdrName').innerText = name;
-            document.getElementById('hdrDoc').innerText = doc;
-            document.getElementById('ftrName').innerText = `Name: ${name}`;
-            saveState();
-        }
-
-        function updatePageNum() {
-            const fmt = document.getElementById('pageFmt').value;
-            const n = parseInt(document.getElementById('startPage').value, 10) || 1;
-            const el = document.getElementById('pageNumDisplay');
-            if (fmt === 'none') el.innerText = '';
-            else if (fmt === 'numOnly') el.innerText = `${n}`;
-            else if (fmt === 'dash') el.innerText = `- ${n} -`;
-            else el.innerText = `Page ${n}`;
-            saveState();
-        }
-
-        function formatSeconds(sec) {
+        function formatTime(sec) {
             const m = Math.floor(sec / 60);
             const s = sec % 60;
-            return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+            return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
         }
 
         function resetTimer() {
-            clearInterval(timerInterval);
-            timerInterval = null;
-            const mins = parseInt(document.getElementById('timerMinutes').value, 10) || 30;
-            remainingSeconds = mins * 60;
-            document.getElementById('timerDisplay').innerText = formatSeconds(remainingSeconds);
+            clearInterval(timerId);
+            timerId = null;
+            const mins = parseInt(document.getElementById('minutesInput').value, 10) || 30;
+            totalSec = mins * 60;
+            document.getElementById('timerDisplay').innerText = formatTime(totalSec);
         }
 
         function startTimer() {
-            if (timerInterval) return;
-            timerInterval = setInterval(() => {
-                if (remainingSeconds <= 0) {
-                    clearInterval(timerInterval);
-                    timerInterval = null;
+            if (timerId) return;
+            timerId = setInterval(() => {
+                if (totalSec <= 0) {
+                    clearInterval(timerId);
+                    timerId = null;
                     alert('AFRITH TIME UP');
                     return;
                 }
-                remainingSeconds--;
-                document.getElementById('timerDisplay').innerText = formatSeconds(remainingSeconds);
+                totalSec--;
+                document.getElementById('timerDisplay').innerText = formatTime(totalSec);
             }, 1000);
         }
 
         function pauseTimer() {
-            clearInterval(timerInterval);
-            timerInterval = null;
+            clearInterval(timerId);
+            timerId = null;
         }
 
-        function renderQuiz() {
-            const box = document.getElementById('quizContainer');
-            box.innerHTML = sampleQuiz.map((item, idx) => `
-                <div class="quiz-q">
+        function buildQuiz() {
+            const list = document.getElementById('quizList');
+            list.innerHTML = questions.map((item, i) => `
+                <div class="q-box">
                     <p>${item.q}</p>
-                    ${item.opts.map((opt, oIdx) => `
-                        <label class="quiz-opt">
-                            <input type="radio" name="q${idx}" value="${oIdx}"> ${opt}
+                    ${item.options.map((opt, j) => `
+                        <label>
+                            <input type="radio" name="q${i}" value="${j}"> ${opt}
                         </label>
                     `).join('')}
                 </div>
             `).join('');
         }
 
-        function gradeQuiz() {
+        function checkQuiz() {
             let score = 0;
-            sampleQuiz.forEach((item, idx) => {
-                const chosen = document.querySelector(`input[name="q${idx}"]:checked`);
-                if (chosen && parseInt(chosen.value, 10) === item.ans) score++;
+            questions.forEach((item, i) => {
+                const picked = document.querySelector(`input[name="q${i}"]:checked`);
+                if (picked && parseInt(picked.value, 10) === item.correct) score++;
             });
-            document.getElementById('quizResult').innerText = `Score: ${score} / ${sampleQuiz.length}`;
+            document.getElementById('quizScore').innerText = `Score: ${score} / ${questions.length}`;
         }
 
-        function sendChat() {
+        function sendMessage() {
             const input = document.getElementById('chatInput');
-            const msg = input.value.trim();
-            if (!msg) return;
+            const text = input.value.trim();
+            if (!text) return;
+
             const box = document.getElementById('chatBox');
+            const myMsg = document.createElement('div');
+            myMsg.className = 'msg me';
+            myMsg.innerText = text;
+            box.appendChild(myMsg);
 
-            const uDiv = document.createElement('div');
-            uDiv.className = 'chat-msg user';
-            uDiv.innerText = msg;
-            box.appendChild(uDiv);
-
-            const bDiv = document.createElement('div');
-            bDiv.className = 'chat-msg bot';
-            bDiv.innerText = `குறிப்பு சேமிக்கப்பட்டது: "${msg}". Paper / Word பகுதிக்கு அனுப்ப வேண்டுமென்றால் Editor-ல் ஒட்டலாம்.`;
-            box.appendChild(bDiv);
+            const repMsg = document.createElement('div');
+            repMsg.className = 'msg reply';
+            repMsg.innerText = `சேமிக்கப்பட்டது: ${text}`;
+            box.appendChild(repMsg);
 
             input.value = '';
             box.scrollTop = box.scrollHeight;
-            saveState();
-        }
-
-        function saveState() {
-            const payload = {
-                navName: document.getElementById('navName').value,
-                docName: document.getElementById('docName').value,
-                editorHtml: document.getElementById('editor').innerHTML,
-                importedCss: document.getElementById('importedHtmlStyles').textContent,
-                border: document.getElementById('borderSelect').value,
-                pageFmt: document.getElementById('pageFmt').value,
-                startPage: document.getElementById('startPage').value,
-                chatHtml: document.getElementById('chatBox').innerHTML
-            };
-            localStorage.setItem(DATA_KEY, JSON.stringify(payload));
-            document.getElementById('statusSave').innerText = 'Auto-saved';
-        }
-
-        function loadState() {
-            try {
-                const raw = localStorage.getItem(DATA_KEY);
-                if (!raw) return;
-                const d = JSON.parse(raw);
-                if (d.navName) document.getElementById('navName').value = d.navName;
-                if (d.docName) document.getElementById('docName').value = d.docName;
-                if (d.importedCss) document.getElementById('importedHtmlStyles').textContent = d.importedCss;
-                if (d.editorHtml) document.getElementById('editor').innerHTML = d.editorHtml;
-                if (d.border) {
-                    document.getElementById('borderSelect').value = d.border;
-                    changeBorder(d.border);
-                }
-                if (d.pageFmt) document.getElementById('pageFmt').value = d.pageFmt;
-                if (d.startPage) document.getElementById('startPage').value = d.startPage;
-                if (d.chatHtml) document.getElementById('chatBox').innerHTML = d.chatHtml;
-            } catch (e) {}
-            syncHeaderFooter();
-            updatePageNum();
-        }
-
-        function downloadWordDoc() {
-            const title = (document.getElementById('docName').value.trim() || 'Study_Paper').replace(/[^a-zA-Z0-9_-]/g, '_');
-            const author = document.getElementById('navName').value.trim() || 'mohmaed Afrith';
-            const content = `
-                <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word'>
-                <head><meta charset='utf-8'><style>${document.getElementById('importedHtmlStyles').textContent}</style></head>
-                <body><p><strong>${author}</strong></p><hr>${document.getElementById('editor').innerHTML}</body></html>
-            `;
-            const blob = new Blob(['\ufeff', content], { type: 'application/msword' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = `${title}.doc`;
-            document.body.appendChild(a);
-            a.click();
-            document.body.removeChild(a);
-            URL.revokeObjectURL(url);
+            localStorage.setItem(STORAGE_CHAT, box.innerHTML);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const savedEmail = localStorage.getItem(EMAIL_KEY);
+            const savedEmail = localStorage.getItem(STORAGE_EMAIL);
             if (savedEmail) {
-                showApp(savedEmail);
+                showMainApp(savedEmail);
             }
         });
     </script>
