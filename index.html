@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study App — mohmaed Afrith</title>
+    <title>Study App</title>
     <style>
         * {
             box-sizing: border-box;
@@ -12,249 +12,240 @@
         }
 
         body {
-            font-family: "Segoe UI", Arial, sans-serif;
+            font-family: Arial, sans-serif;
             background: #f1f5f9;
             color: #0f172a;
-            min-height: 100vh;
         }
 
-        /* Email Login Gate */
-        .login-box {
+        /* Email Login */
+        .login-wrap {
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 20px;
+            padding: 16px;
             background: #0f172a;
         }
 
-        .login-card {
+        .login-box {
             width: 100%;
-            max-width: 380px;
+            max-width: 360px;
             background: #ffffff;
-            padding: 24px;
+            padding: 22px;
             border-radius: 10px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
         }
 
-        .login-card h2 {
+        .login-box h2 {
             margin-bottom: 8px;
             color: #1e3a8a;
         }
 
-        .login-card p {
+        .login-box p {
             font-size: 14px;
             color: #475569;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
-        .login-card input {
+        .login-box input {
             width: 100%;
-            padding: 10px 12px;
+            padding: 10px;
             border: 1px solid #94a3b8;
             border-radius: 6px;
             font-size: 15px;
-            margin-bottom: 10px;
+            margin-bottom: 8px;
         }
 
-        .error-msg {
+        .err {
             color: #dc2626;
             font-size: 13px;
-            margin-bottom: 10px;
             min-height: 18px;
+            margin-bottom: 8px;
         }
 
         .btn {
             background: #1e3a8a;
             color: #ffffff;
             border: none;
-            padding: 10px 16px;
+            padding: 10px 14px;
             border-radius: 6px;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: bold;
             cursor: pointer;
         }
 
-        .btn:hover {
-            background: #1d4ed8;
-        }
-
-        .btn-gray {
+        .btn-stop {
             background: #64748b;
         }
 
-        .btn-red {
+        .btn-reset {
             background: #dc2626;
         }
 
-        /* Main App */
-        #mainApp {
+        /* App */
+        #app {
             display: none;
         }
 
-        .header {
+        .top {
             background: #1e3a8a;
             color: #ffffff;
             padding: 12px 16px;
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             flex-wrap: wrap;
-            gap: 10px;
         }
 
-        .nav {
+        .menu {
             background: #ffffff;
-            border-bottom: 1px solid #cbd5e1;
             padding: 10px 16px;
+            border-bottom: 1px solid #cbd5e1;
             display: flex;
             gap: 8px;
             flex-wrap: wrap;
         }
 
-        .nav-btn {
+        .m-btn {
             background: #e2e8f0;
             color: #0f172a;
             border: none;
             padding: 8px 14px;
             border-radius: 6px;
-            font-size: 14px;
-            font-weight: 600;
+            font-weight: bold;
             cursor: pointer;
         }
 
-        .nav-btn.active {
+        .m-btn.active {
             background: #1e3a8a;
             color: #ffffff;
         }
 
-        .container {
-            max-width: 800px;
-            margin: 20px auto;
+        .main {
+            max-width: 760px;
+            margin: 18px auto;
             padding: 0 14px;
         }
 
-        .section {
+        .panel {
             display: none;
             background: #ffffff;
-            padding: 20px;
+            padding: 18px;
             border-radius: 10px;
-            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
         }
 
-        .section.active {
+        .panel.active {
             display: block;
         }
 
-        .section h3 {
+        .panel h3 {
             margin-bottom: 12px;
             color: #1e3a8a;
         }
 
-        /* Paper Input */
-        textarea.paper-area {
+        /* Paper */
+        textarea.paper-box {
             width: 100%;
-            min-height: 220px;
+            min-height: 200px;
             padding: 12px;
             border: 1px solid #94a3b8;
             border-radius: 6px;
             font-size: 15px;
-            line-height: 1.6;
-            margin-bottom: 12px;
+            line-height: 1.5;
+            margin-bottom: 10px;
         }
 
-        .paper-preview {
-            margin-top: 14px;
-            padding: 14px;
+        .paper-saved {
+            margin-top: 12px;
+            padding: 12px;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 6px;
             white-space: pre-wrap;
-            line-height: 1.6;
+            line-height: 1.5;
         }
 
-        /* Exam Timer */
-        .timer-box {
+        /* Timer */
+        .timer-center {
             text-align: center;
-            padding: 16px 0;
+            padding: 10px 0;
         }
 
-        .timer-time {
-            font-size: 46px;
-            font-weight: 800;
+        .clock {
+            font-size: 44px;
+            font-weight: bold;
             color: #1e3a8a;
-            margin: 16px 0;
-            font-variant-numeric: tabular-nums;
+            margin: 14px 0;
         }
 
-        .timer-actions {
+        .clock-btns {
             display: flex;
-            gap: 10px;
+            gap: 8px;
             justify-content: center;
             flex-wrap: wrap;
         }
 
         /* Quiz */
-        .q-box {
+        .q-item {
             background: #f8fafc;
             border: 1px solid #cbd5e1;
-            padding: 14px;
+            padding: 12px;
             border-radius: 8px;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
-        .q-box p {
-            font-weight: 700;
-            margin-bottom: 8px;
+        .q-item p {
+            font-weight: bold;
+            margin-bottom: 6px;
         }
 
-        .q-box label {
+        .q-item label {
             display: block;
-            margin: 6px 0;
+            margin: 5px 0;
             cursor: pointer;
         }
 
         /* Chat */
-        .chat-messages {
-            height: 280px;
+        .chat-list {
+            height: 260px;
             overflow-y: auto;
             background: #f8fafc;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 12px;
+            padding: 10px;
+            margin-bottom: 10px;
             display: flex;
             flex-direction: column;
             gap: 8px;
         }
 
-        .msg {
-            padding: 9px 12px;
+        .bubble {
+            padding: 8px 12px;
             border-radius: 8px;
             max-width: 80%;
             font-size: 14px;
         }
 
-        .msg.me {
+        .bubble.sent {
             align-self: flex-end;
             background: #1e3a8a;
             color: #ffffff;
         }
 
-        .msg.reply {
+        .bubble.rec {
             align-self: flex-start;
             background: #e2e8f0;
             color: #0f172a;
         }
 
-        .chat-form {
+        .chat-row {
             display: flex;
             gap: 8px;
         }
 
-        .chat-form input {
+        .chat-row input {
             flex: 1;
-            padding: 10px 12px;
+            padding: 10px;
             border: 1px solid #94a3b8;
             border-radius: 6px;
             font-size: 14px;
@@ -263,230 +254,222 @@
 </head>
 <body>
 
-    <!-- 1. Email Login -->
-    <div class="login-box" id="loginScreen">
-        <div class="login-card">
+    <!-- Email Login -->
+    <div class="login-wrap" id="loginWrap">
+        <div class="login-box">
             <h2>Email Login</h2>
-            <p>Study App-க்குள் நுழைய உங்கள் Email ID-ஐ உள்ளிடவும்.</p>
-            <input type="email" id="emailInput" placeholder="Enter your Email ID">
-            <div class="error-msg" id="emailError"></div>
-            <button class="btn" style="width:100%;" onclick="loginWithEmail()">Enter</button>
+            <p>உள்ளே நுழைய உங்கள் Email ID-ஐக் கொடுக்கவும்.</p>
+            <input type="email" id="mailInput" placeholder="name@example.com">
+            <div class="err" id="mailErr"></div>
+            <button class="btn" style="width:100%;" onclick="doLogin()">Login</button>
         </div>
     </div>
 
-    <!-- 2. Main App -->
-    <div id="mainApp">
-        <div class="header">
-            <div>
-                <strong>Study App</strong> — <span id="activeEmail"></span>
-            </div>
-            <button class="btn btn-red" onclick="logoutEmail()">Logout</button>
+    <!-- Main App -->
+    <div id="app">
+        <div class="top">
+            <div><strong>Email:</strong> <span id="userMailText"></span></div>
+            <button class="btn btn-reset" onclick="doLogout()">Logout</button>
         </div>
 
-        <div class="nav">
-            <button class="nav-btn active" id="btnPaper" onclick="openSection('paper')">Paper Input</button>
-            <button class="nav-btn" id="btnTimer" onclick="openSection('timer')">Exam Timer</button>
-            <button class="nav-btn" id="btnQuiz" onclick="openSection('quiz')">Quiz</button>
-            <button class="nav-btn" id="btnChat" onclick="openSection('chat')">Chat</button>
+        <div class="menu">
+            <button class="m-btn active" id="tab-paper" onclick="showTab('paper')">Paper</button>
+            <button class="m-btn" id="tab-timer" onclick="showTab('timer')">Timer</button>
+            <button class="m-btn" id="tab-quiz" onclick="showTab('quiz')">Quiz</button>
+            <button class="m-btn" id="tab-chat" onclick="showTab('chat')">Chat</button>
         </div>
 
-        <div class="container">
-            <!-- Paper Input -->
-            <div class="section active" id="secPaper">
-                <h3>Paper Input</h3>
-                <textarea class="paper-area" id="paperText" placeholder="இங்கே உங்கள் Paper / கேள்விகள் / குறிப்புகளை உள்ளிடவும்..."></textarea>
-                <button class="btn" onclick="savePaper()">Save Paper</button>
-                <div class="paper-preview" id="paperPreview"></div>
+        <div class="main">
+            <!-- Paper -->
+            <div class="panel active" id="panel-paper">
+                <h3>Paper</h3>
+                <textarea class="paper-box" id="paperInput" placeholder="இங்கே உங்கள் Paper கேள்விகள் / குறிப்புகளை எழுதுங்கள்..."></textarea>
+                <button class="btn" onclick="savePaperText()">Save</button>
+                <div class="paper-saved" id="paperSaved"></div>
             </div>
 
-            <!-- Exam Timer -->
-            <div class="section" id="secTimer">
+            <!-- Timer -->
+            <div class="panel" id="panel-timer">
                 <h3>Exam Timer</h3>
-                <div class="timer-box">
+                <div class="timer-center">
                     <label>
                         Minutes:
-                        <input type="number" id="minutesInput" value="30" min="1" max="300" style="width:80px; padding:6px; border:1px solid #94a3b8; border-radius:6px;" onchange="resetTimer()">
+                        <input type="number" id="minInput" value="30" min="1" max="300" style="width:75px; padding:6px; border:1px solid #94a3b8; border-radius:6px;" onchange="resetClock()">
                     </label>
-                    <div class="timer-time" id="timerDisplay">30:00</div>
-                    <div class="timer-actions">
-                        <button class="btn" onclick="startTimer()">Start</button>
-                        <button class="btn btn-gray" onclick="pauseTimer()">Pause</button>
-                        <button class="btn btn-red" onclick="resetTimer()">Reset</button>
+                    <div class="clock" id="clockText">30:00</div>
+                    <div class="clock-btns">
+                        <button class="btn" onclick="startClock()">Start</button>
+                        <button class="btn btn-stop" onclick="stopClock()">Pause</button>
+                        <button class="btn btn-reset" onclick="resetClock()">Reset</button>
                     </div>
                 </div>
             </div>
 
             <!-- Quiz -->
-            <div class="section" id="secQuiz">
+            <div class="panel" id="panel-quiz">
                 <h3>Quiz</h3>
-                <div id="quizList"></div>
-                <button class="btn" onclick="checkQuiz()">Check Score</button>
-                <div id="quizScore" style="margin-top:12px; font-weight:700;"></div>
+                <div id="quizArea"></div>
+                <button class="btn" onclick="submitQuiz()">Submit</button>
+                <div id="scoreText" style="margin-top:10px; font-weight:bold;"></div>
             </div>
 
             <!-- Chat -->
-            <div class="section" id="secChat">
+            <div class="panel" id="panel-chat">
                 <h3>Chat</h3>
-                <div class="chat-messages" id="chatBox"></div>
-                <div class="chat-form">
-                    <input type="text" id="chatInput" placeholder="செய்தியை எழுதவும்..." onkeydown="if(event.key==='Enter') sendMessage()">
-                    <button class="btn" onclick="sendMessage()">Send</button>
+                <div class="chat-list" id="chatList"></div>
+                <div class="chat-row">
+                    <input type="text" id="chatText" placeholder="செய்தி எழுதுங்கள்..." onkeydown="if(event.key==='Enter') postChat()">
+                    <button class="btn" onclick="postChat()">Send</button>
                 </div>
             </div>
         </div>
     </div>
 
     <script>
-        const STORAGE_EMAIL = 'study_app_email_only';
-        const STORAGE_PAPER = 'study_app_paper_only';
-        const STORAGE_CHAT = 'study_app_chat_only';
+        const KEY_MAIL = 'my_study_mail';
+        const KEY_PAPER = 'my_study_paper';
+        const KEY_CHAT = 'my_study_chat';
 
-        let timerId = null;
-        let totalSec = 30 * 60;
+        let timerObj = null;
+        let secLeft = 30 * 60;
 
-        const questions = [
+        const quizData = [
             {
-                q: "1. வெப்பம் அதிகரிக்கும்போது பெரும்பாலான பொருள்களுக்கு என்ன நடக்கும்?",
-                options: ["விரிவடையும்", "சுருங்கும்", "மாற்றம் இருக்காது"],
-                correct: 0
+                q: "1. திரவத்தின் அடர்த்தியை விடப் பொருளின் அடர்த்தி குறைவாக இருந்தால் அது என்ன செய்யும்?",
+                opts: ["மிதக்கும்", "மூழ்கும்", "ஆவியாகும்"],
+                ans: 0
             },
             {
-                q: "2. ஒரு பொருள் நீரில் மிதக்க அதன் அடர்த்தி எவ்வாறு இருக்க வேண்டும்?",
-                options: ["நீரின் அடர்த்தியை விடக் குறைவாக", "நீரின் அடர்த்தியை விட அதிகமாக", "பூஜ்ஜியமாக"],
-                correct: 0
+                q: "2. வெப்பநிலை உயரும்போது பொதுவாகக் கம்பியின் நீளம் எவ்வாறு மாறும்?",
+                opts: ["குறையும்", "அதிகரிக்கும்", "மாறாது"],
+                ans: 1
             }
         ];
 
-        function loginWithEmail() {
-            const email = document.getElementById('emailInput').value.trim();
-            const err = document.getElementById('emailError');
-            if (!email || !email.includes('@') || !email.includes('.')) {
-                err.innerText = 'சரியான Email ID-ஐக் கொடுக்கவும்.';
+        function doLogin() {
+            const mail = document.getElementById('mailInput').value.trim();
+            const err = document.getElementById('mailErr');
+            if (!mail || !mail.includes('@') || !mail.includes('.')) {
+                err.innerText = 'சரியான Email ID-ஐ உள்ளிடவும்.';
                 return;
             }
             err.innerText = '';
-            localStorage.setItem(STORAGE_EMAIL, email);
-            showMainApp(email);
+            localStorage.setItem(KEY_MAIL, mail);
+            openApp(mail);
         }
 
-        function logoutEmail() {
-            localStorage.removeItem(STORAGE_EMAIL);
-            document.getElementById('mainApp').style.display = 'none';
-            document.getElementById('loginScreen').style.display = 'flex';
+        function doLogout() {
+            localStorage.removeItem(KEY_MAIL);
+            document.getElementById('app').style.display = 'none';
+            document.getElementById('loginWrap').style.display = 'flex';
         }
 
-        function showMainApp(email) {
-            document.getElementById('loginScreen').style.display = 'none';
-            document.getElementById('mainApp').style.display = 'block';
-            document.getElementById('activeEmail').innerText = email;
+        function openApp(mail) {
+            document.getElementById('loginWrap').style.display = 'none';
+            document.getElementById('app').style.display = 'block';
+            document.getElementById('userMailText').innerText = mail;
 
-            const savedPaper = localStorage.getItem(STORAGE_PAPER) || '';
-            document.getElementById('paperText').value = savedPaper;
-            document.getElementById('paperPreview').innerText = savedPaper;
+            const p = localStorage.getItem(KEY_PAPER) || '';
+            document.getElementById('paperInput').value = p;
+            document.getElementById('paperSaved').innerText = p;
 
-            const savedChat = localStorage.getItem(STORAGE_CHAT) || '';
-            document.getElementById('chatBox').innerHTML = savedChat;
-
-            buildQuiz();
+            document.getElementById('chatList').innerHTML = localStorage.getItem(KEY_CHAT) || '';
+            loadQuiz();
         }
 
-        function openSection(name) {
-            ['paper', 'timer', 'quiz', 'chat'].forEach(sec => {
-                document.getElementById('btn' + sec.charAt(0).toUpperCase() + sec.slice(1)).classList.remove('active');
-                document.getElementById('sec' + sec.charAt(0).toUpperCase() + sec.slice(1)).classList.remove('active');
+        function showTab(tab) {
+            ['paper', 'timer', 'quiz', 'chat'].forEach(t => {
+                document.getElementById('tab-' + t).classList.remove('active');
+                document.getElementById('panel-' + t).classList.remove('active');
             });
-            document.getElementById('btn' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
-            document.getElementById('sec' + name.charAt(0).toUpperCase() + name.slice(1)).classList.add('active');
+            document.getElementById('tab-' + tab).classList.add('active');
+            document.getElementById('panel-' + tab).classList.add('active');
         }
 
-        function savePaper() {
-            const text = document.getElementById('paperText').value;
-            localStorage.setItem(STORAGE_PAPER, text);
-            document.getElementById('paperPreview').innerText = text;
+        function savePaperText() {
+            const val = document.getElementById('paperInput').value;
+            localStorage.setItem(KEY_PAPER, val);
+            document.getElementById('paperSaved').innerText = val;
         }
 
-        function formatTime(sec) {
-            const m = Math.floor(sec / 60);
-            const s = sec % 60;
-            return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+        function fmt(s) {
+            const m = Math.floor(s / 60);
+            const r = s % 60;
+            return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
         }
 
-        function resetTimer() {
-            clearInterval(timerId);
-            timerId = null;
-            const mins = parseInt(document.getElementById('minutesInput').value, 10) || 30;
-            totalSec = mins * 60;
-            document.getElementById('timerDisplay').innerText = formatTime(totalSec);
+        function resetClock() {
+            clearInterval(timerObj);
+            timerObj = null;
+            const mins = parseInt(document.getElementById('minInput').value, 10) || 30;
+            secLeft = mins * 60;
+            document.getElementById('clockText').innerText = fmt(secLeft);
         }
 
-        function startTimer() {
-            if (timerId) return;
-            timerId = setInterval(() => {
-                if (totalSec <= 0) {
-                    clearInterval(timerId);
-                    timerId = null;
+        function startClock() {
+            if (timerObj) return;
+            timerObj = setInterval(() => {
+                if (secLeft <= 0) {
+                    clearInterval(timerObj);
+                    timerObj = null;
                     alert('AFRITH TIME UP');
                     return;
                 }
-                totalSec--;
-                document.getElementById('timerDisplay').innerText = formatTime(totalSec);
+                secLeft--;
+                document.getElementById('clockText').innerText = fmt(secLeft);
             }, 1000);
         }
 
-        function pauseTimer() {
-            clearInterval(timerId);
-            timerId = null;
+        function stopClock() {
+            clearInterval(timerObj);
+            timerObj = null;
         }
 
-        function buildQuiz() {
-            const list = document.getElementById('quizList');
-            list.innerHTML = questions.map((item, i) => `
-                <div class="q-box">
+        function loadQuiz() {
+            const area = document.getElementById('quizArea');
+            area.innerHTML = quizData.map((item, i) => `
+                <div class="q-item">
                     <p>${item.q}</p>
-                    ${item.options.map((opt, j) => `
-                        <label>
-                            <input type="radio" name="q${i}" value="${j}"> ${opt}
-                        </label>
+                    ${item.opts.map((o, j) => `
+                        <label><input type="radio" name="item${i}" value="${j}"> ${o}</label>
                     `).join('')}
                 </div>
             `).join('');
         }
 
-        function checkQuiz() {
+        function submitQuiz() {
             let score = 0;
-            questions.forEach((item, i) => {
-                const picked = document.querySelector(`input[name="q${i}"]:checked`);
-                if (picked && parseInt(picked.value, 10) === item.correct) score++;
+            quizData.forEach((item, i) => {
+                const sel = document.querySelector(`input[name="item${i}"]:checked`);
+                if (sel && parseInt(sel.value, 10) === item.ans) score++;
             });
-            document.getElementById('quizScore').innerText = `Score: ${score} / ${questions.length}`;
+            document.getElementById('scoreText').innerText = `Score: ${score} / ${quizData.length}`;
         }
 
-        function sendMessage() {
-            const input = document.getElementById('chatInput');
-            const text = input.value.trim();
-            if (!text) return;
+        function postChat() {
+            const inp = document.getElementById('chatText');
+            const msg = inp.value.trim();
+            if (!msg) return;
 
-            const box = document.getElementById('chatBox');
-            const myMsg = document.createElement('div');
-            myMsg.className = 'msg me';
-            myMsg.innerText = text;
-            box.appendChild(myMsg);
+            const list = document.getElementById('chatList');
+            const s = document.createElement('div');
+            s.className = 'bubble sent';
+            s.innerText = msg;
+            list.appendChild(s);
 
-            const repMsg = document.createElement('div');
-            repMsg.className = 'msg reply';
-            repMsg.innerText = `சேமிக்கப்பட்டது: ${text}`;
-            box.appendChild(repMsg);
+            const r = document.createElement('div');
+            r.className = 'bubble rec';
+            r.innerText = msg;
+            list.appendChild(r);
 
-            input.value = '';
-            box.scrollTop = box.scrollHeight;
-            localStorage.setItem(STORAGE_CHAT, box.innerHTML);
+            inp.value = '';
+            list.scrollTop = list.scrollHeight;
+            localStorage.setItem(KEY_CHAT, list.innerHTML);
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            const savedEmail = localStorage.getItem(STORAGE_EMAIL);
-            if (savedEmail) {
-                showMainApp(savedEmail);
-            }
+            const saved = localStorage.getItem(KEY_MAIL);
+            if (saved) openApp(saved);
         });
     </script>
 </body>
